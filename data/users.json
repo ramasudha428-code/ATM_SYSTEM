@@ -1,0 +1,30 @@
+{
+    "10010001": {
+        "account_number": "10010001",
+        "name": "Ramasudha",
+        "pin": "1234",
+        "balance": 598500.0,
+        "status": "ACTIVE"
+    },
+    "10010002": {
+        "account_number": "10010002",
+        "name": "Test User",
+        "pin": "1234",
+        "balance": 10500.0,
+        "status": "ACTIVE"
+    },
+    "12121212": {
+        "account_number": "12121212",
+        "name": "prabha",
+        "pin": "1234",
+        "balance": 9999997000.0,
+        "status": "ACTIVE"
+    },
+    "14314314314": {
+        "account_number": "10010002",
+        "name": "mahi",
+        "pin": "1432",
+        "balance": 10000.0,
+        "status": "ACTIVE"
+    }
+}

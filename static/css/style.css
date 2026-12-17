@@ -1,0 +1,537 @@
+/* ========================================================
+   ATM SYSTEM - PREMIUM STYLE SHEETS (COMMON STYLES)
+   Glassmorphic, Futuristic Bank Theme
+   ======================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.88), rgba(15, 23, 42, 0.93)), url('/static/images/background.jpg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Container */
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+    color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #e2e8f0;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+    margin: 20px 0;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-size: 16px;
+    color: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+    background: rgba(15, 23, 42, 0.85);
+}
+
+.input-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+    text-align: left;
+}
+
+/* Primary Button */
+button, .btn-primary {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
+}
+
+button:hover, .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.4);
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+button:active, .btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #cbd5e1 !important;
+    box-shadow: none !important;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Table Style */
+.table-container {
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Balance Display details */
+.balance-row td {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.balance-amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: #10b981 !important;
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.balance-display {
+    font-size: 16px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.balance-highlight {
+    font-size: 22px;
+    color: #10b981;
+    display: block;
+    margin-top: 5px;
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+/* Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-blocked {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Flash Alerts */
+.alerts {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alert {
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+/* Statement Page */
+.statement-container {
+    max-width: 750px;
+}
+
+.table-scroll-container {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(15, 23, 42, 0.4);
+    padding: 10px;
+}
+
+.statement-table {
+    width: 100%;
+}
+
+.statement-table th {
+    background: rgba(15, 23, 42, 0.6);
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+}
+
+.statement-table td {
+    padding: 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.txn-id {
+    font-family: monospace;
+    color: #38bdf8;
+}
+
+.txn-type {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.txn-deposit {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+}
+
+.txn-withdraw {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+}
+
+.txn-transfer-sent, .txn-transfer-to-10010002, .txn-transfer-to-10010001 {
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+}
+
+.txn-transfer-received, .txn-transfer-from-10010002, .txn-transfer-from-10010001 {
+    background: rgba(59, 130, 246, 0.1);
+    color: #60a5fa;
+}
+
+.no-tx {
+    color: #64748b;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Receipt Design */
+.receipt-container {
+    max-width: 500px;
+}
+
+.receipt-paper {
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 12px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.receipt-paper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: #0284c7;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.receipt-header h3 {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.receipt-header p {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.receipt-divider-dash {
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    margin: 15px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.receipt-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.receipt-value {
+    color: #0f172a;
+    font-weight: 600;
+    text-align: right;
+}
+
+.font-bold {
+    font-weight: 800;
+}
+
+.text-success {
+    color: #10b981;
+}
+
+.text-info {
+    color: #0284c7;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.receipt-footer .small-text {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+/* Visual Currency Notes Styling */
+.currency-note {
+    position: relative;
+    width: 130px;
+    height: 65px;
+    border-radius: 8px;
+    padding: 8px;
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.currency-note:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+}
+
+.note-watermark {
+    position: absolute;
+    right: 8px;
+    bottom: -15px;
+    font-size: 45px;
+    font-weight: 900;
+    opacity: 0.12;
+    color: #ffffff;
+    user-select: none;
+    pointer-events: none;
+}
+
+.note-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+}
+
+.note-label {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.note-multiply {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.note-count {
+    font-size: 18px;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Denomination Specific Colors (Indian Currency Gradients) */
+.note-2000 {
+    background: linear-gradient(135deg, #c026d3, #701a75); /* Magenta */
+    border-color: rgba(240, 78, 237, 0.3);
+}
+
+.note-500 {
+    background: linear-gradient(135deg, #16a34a, #14532d); /* Green */
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+.note-200 {
+    background: linear-gradient(135deg, #ea580c, #7c2d12); /* Orange */
+    border-color: rgba(251, 146, 60, 0.3);
+}
+
+.note-100 {
+    background: linear-gradient(135deg, #0284c7, #1e3a8a); /* Blue/Teal */
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+/* Admin Specific Controls */
+.admin-card input[type="number"] {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    width: 100% !important;
+}
+
+.admin-card input[type="number"]:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2) !important;
+}

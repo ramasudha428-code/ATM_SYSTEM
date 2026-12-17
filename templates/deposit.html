@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit Money</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Cash Deposit</h2>
+    <hr>
+    
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <h3>Welcome, {{ user.name }}</h3>
+    <p>Available Balance : <strong>₹ {{ user.balance }}</strong></p>
+    
+    <form action="/deposit" method="POST">
+        <label>Enter Deposit Amount</label>
+        <input type="number" name="amount" placeholder="Enter Amount" min="100" step="100" required>
+        <br><br>
+        <button type="submit">Deposit Money</button>
+    </form>
+    <br>
+    <a href="/dashboard"><button class="btn-secondary">Back to Dashboard</button></a>
+</div>
+</body>
+</html>

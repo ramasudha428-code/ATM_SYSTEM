@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Enquiry</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Balance Enquiry</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <td><strong>Account Number</strong></td>
+                <td>{{ user.account_number }}</td>
+            </tr>
+            <tr>
+                <td><strong>Customer Name</strong></td>
+                <td>{{ user.name }}</td>
+            </tr>
+            <tr>
+                <td><strong>Account Status</strong></td>
+                <td><span class="status-badge status-{{ user.status|lower }}">{{ user.status }}</span></td>
+            </tr>
+            <tr class="balance-row">
+                <td><strong>Available Balance</strong></td>
+                <td class="balance-amount">₹ {{ user.balance }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">⬅ Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

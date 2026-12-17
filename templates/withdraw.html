@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw Money</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Cash Withdrawal</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <h3>Welcome, {{ user.name }}</h3>
+    <p class="balance-display">
+        Available Balance :
+        <strong class="balance-highlight">₹ {{ user.balance }}</strong>
+    </p>
+
+    <form action="/withdraw" method="POST">
+        <label>Enter Withdrawal Amount</label>
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter Amount (e.g., 500, 1000)"
+            min="100"
+            step="100"
+            required
+        >
+        <p class="input-hint">Note: Amount must be in multiples of ₹100</p>
+        <br>
+        <button type="submit">Withdraw Cash</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

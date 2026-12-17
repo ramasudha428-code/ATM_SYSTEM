@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Statement</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in statement-container">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Mini Statement</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="table-scroll-container">
+        {% if transactions %}
+        <table class="statement-table">
+            <thead>
+                <tr>
+                    <th>Txn ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Balance</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr>
+                    <td class="txn-id">{{ transaction.transaction_id }}</td>
+                    <td>
+                        <span class="txn-type txn-{{ transaction.type.lower().replace(' ', '-') }}">
+                            {{ transaction.type }}
+                        </span>
+                    </td>
+                    <td class="amount-val">₹ {{ transaction.amount }}</td>
+                    <td class="balance-val">₹ {{ transaction.balance }}</td>
+                    <td class="date-val">{{ transaction.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-tx">No recent transactions found.</p>
+        {% endif %}
+    </div>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

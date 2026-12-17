@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Login</title>
+    <!-- Outfit Font for Modern Premium Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="login-box animate-fade-in">
+    <!-- Correct relative URL -->
+    <img src="/static/images/bank_logo.png.png" class="logo" alt="Bank Logo">
+    <h2>SKPB BANK ATM</h2>
+
+    <!-- Flash Messages for Errors or Logouts -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/login" method="POST">
+        <label>Account Number</label>
+        <input
+            type="text"
+            name="account_number"
+            placeholder="Enter Account Number"
+            required
+        >
+
+        <label>PIN</label>
+        <input
+            type="password"
+            name="pin"
+            placeholder="Enter 4 Digit PIN"
+            maxlength="4"
+            required
+        >
+
+        <button type="submit">
+            LOGIN
+        </button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

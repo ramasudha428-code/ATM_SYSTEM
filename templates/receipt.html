@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Receipt</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in receipt-container">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Transaction Receipt</h2>
+    <hr class="receipt-hr">
+
+    <div class="receipt-paper">
+        <div class="receipt-header">
+            <h3>XYZ BANKING CORPORATION</h3>
+            <p>ONLINE TRANSACTION SUMMARY</p>
+        </div>
+        
+        <hr class="receipt-divider-dash">
+
+        <div class="receipt-row">
+            <span class="receipt-label">Account Number :</span>
+            <span class="receipt-value">{{ receipt.account_number }}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span class="receipt-label">Customer Name :</span>
+            <span class="receipt-value">{{ receipt.name }}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span class="receipt-label">Transaction Type :</span>
+            <span class="receipt-value font-bold">{{ receipt.type }}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span class="receipt-label">Amount Processed :</span>
+            <span class="receipt-value font-bold text-success">₹ {{ receipt.amount }}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span class="receipt-label">Remaining Balance :</span>
+            <span class="receipt-value font-bold text-info">₹ {{ receipt.balance }}</span>
+        </div>
+
+        <div class="receipt-row">
+            <span class="receipt-label">Transaction Date :</span>
+            <span class="receipt-value">{{ receipt.date }}</span>
+        </div>
+
+        {% if receipt.notes_dispensed %}
+        <hr class="receipt-divider-dash">
+        <div class="dispensed-notes-section">
+            <h4 style="font-size: 11px; color: #64748b; letter-spacing: 1px; font-weight: 600; text-align: center; margin-bottom: 12px; text-transform: uppercase;">Dispensed Currency Notes</h4>
+            <div class="notes-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
+                {% for note, count in receipt.notes_dispensed.items() %}
+                    {% if count > 0 %}
+                        <div class="currency-note note-{{ note }}">
+                            <div class="note-watermark">₹</div>
+                            <div class="note-content">
+                                <span class="note-label">₹ {{ note }}</span>
+                                <span class="note-multiply">×</span>
+                                <span class="note-count">{{ count }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <hr class="receipt-divider-dash">
+        
+        <div class="receipt-footer">
+            <p>Thank You For Banking With Us</p>
+            <p class="small-text">Please collect your cash and card</p>
+        </div>
+    </div>
+
+    <div class="receipt-actions">
+        <button onclick="window.print()" class="btn-primary">Print Receipt</button>
+        <a href="/dashboard">
+            <button class="btn-secondary">Back to Dashboard</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

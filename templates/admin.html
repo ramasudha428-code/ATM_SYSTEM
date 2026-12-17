@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Admin Panel</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in admin-container" style="max-width: 800px;">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Admin Control Center</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="admin-sections" style="display: flex; flex-direction: column; gap: 30px;">
+        <!-- Cash Reserve Section -->
+        <div class="admin-card" style="background: rgba(15, 23, 42, 0.4); padding: 25px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05);">
+            <h3 style="color: #38bdf8; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <span>💵 ATM Cash Reserves</span>
+                <span style="color: #10b981; font-weight: 800;">Total: ₹ {{ total_cash }}</span>
+            </h3>
+            
+            <form action="/admin" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px;">
+                <input type="hidden" name="action" value="refill_cash">
+                
+                <div>
+                    <label style="margin-top: 0; font-size: 12px;">₹ 2000 Notes</label>
+                    <input type="number" name="n2000" value="{{ cash.get('2000', 0) }}" min="0" required style="padding: 8px 12px; margin-top: 4px;">
+                </div>
+                <div>
+                    <label style="margin-top: 0; font-size: 12px;">₹ 500 Notes</label>
+                    <input type="number" name="n500" value="{{ cash.get('500', 0) }}" min="0" required style="padding: 8px 12px; margin-top: 4px;">
+                </div>
+                <div>
+                    <label style="margin-top: 0; font-size: 12px;">₹ 200 Notes</label>
+                    <input type="number" name="n200" value="{{ cash.get('200', 0) }}" min="0" required style="padding: 8px 12px; margin-top: 4px;">
+                </div>
+                <div>
+                    <label style="margin-top: 0; font-size: 12px;">₹ 100 Notes</label>
+                    <input type="number" name="n100" value="{{ cash.get('100', 0) }}" min="0" required style="padding: 8px 12px; margin-top: 4px;">
+                </div>
+                
+                <div style="grid-column: 1 / -1;">
+                    <button type="submit" style="margin-top: 15px; padding: 12px;">Update Cash Vault</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Account Management Section -->
+        <div class="admin-card" style="background: rgba(15, 23, 42, 0.4); padding: 25px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05);">
+            <h3 style="color: #38bdf8; margin-bottom: 20px;">👥 User Account Management</h3>
+            
+            <div class="table-scroll-container" style="max-height: 250px; overflow-y: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(255,255,255,0.08); text-align: left;">
+                            <th style="padding: 10px; color: #94a3b8; font-size: 12px; text-transform: uppercase;">Account</th>
+                            <th style="padding: 10px; color: #94a3b8; font-size: 12px; text-transform: uppercase;">Name</th>
+                            <th style="padding: 10px; color: #94a3b8; font-size: 12px; text-transform: uppercase;">Balance</th>
+                            <th style="padding: 10px; color: #94a3b8; font-size: 12px; text-transform: uppercase;">Status</th>
+                            <th style="padding: 10px; color: #94a3b8; font-size: 12px; text-transform: uppercase; text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for acc_num, details in users.items() %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                            <td style="padding: 12px 10px; font-family: monospace; color: #38bdf8;">{{ acc_num }}</td>
+                            <td style="padding: 12px 10px;">{{ details.name }}</td>
+                            <td style="padding: 12px 10px; color: #10b981;">₹ {{ details.balance }}</td>
+                            <td style="padding: 12px 10px;">
+                                <span class="status-badge status-{{ details.status|lower }}">
+                                    {{ details.status }}
+                                </span>
+                            </td>
+                            <td style="padding: 12px 10px; text-align: right;">
+                                <form action="/admin" method="POST" style="margin: 0; display: inline;">
+                                    <input type="hidden" name="action" value="toggle_status">
+                                    <input type="hidden" name="account_number" value="{{ acc_num }}">
+                                    {% if details.status == "ACTIVE" %}
+                                        <button type="submit" class="btn-secondary" style="margin: 0; padding: 6px 12px; font-size: 11px; background: rgba(239, 68, 68, 0.15) !important; border-color: rgba(239,68,68,0.3) !important; color: #fca5a5 !important;">Block</button>
+                                    {% else %}
+                                        <button type="submit" class="btn-secondary" style="margin: 0; padding: 6px 12px; font-size: 11px; background: rgba(16, 185, 129, 0.15) !important; border-color: rgba(16,185,129,0.3) !important; color: #86efac !important;">Activate</button>
+                                    {% endif %}
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">⬅ Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

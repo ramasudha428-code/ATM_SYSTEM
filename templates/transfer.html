@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Transfer</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Fund Transfer</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <h3>Welcome, {{ user.name }}</h3>
+    <p class="balance-display">
+        Available Balance :
+        <strong class="balance-highlight">₹ {{ user.balance }}</strong>
+    </p>
+
+    <form action="/transfer" method="POST">
+        <label>Receiver Account Number</label>
+        <input
+            type="text"
+            name="receiver_account"
+            placeholder="Enter Receiver Account Number"
+            required
+        >
+
+        <label>Transfer Amount</label>
+        <input
+            type="number"
+            name="amount"
+            placeholder="Enter Amount to Transfer"
+            min="1"
+            required
+        >
+        <br><br>
+        <button type="submit">Transfer Money</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>

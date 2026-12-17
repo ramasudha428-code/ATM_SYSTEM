@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Dashboard</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    
+
+<div class="container animate-fade-in">
+    <!-- Header with logo and title -->
+    <div class="dashboard-header">
+        <div class="logo-title-group">
+            <h1>🏦 SKPB BANK ATM</h1>
+            <h2>Welcome back, <span class="highlight">{{ user.name }}</span></h2>
+        </div>
+    </div>
+    
+    <hr class="header-divider">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="dashboard-body">
+        <!-- Visual Panel -->
+        <div class="visual-panel">
+            <img src="/static/images/atm.png.png" alt="ATM Machine" class="atm-image">
+            <div class="acc-summary">
+                <p class="summary-label">Account Number</p>
+                <p class="summary-value">{{ user.account_number }}</p>
+                <span class="badge active-badge">Status: {{ user.status }}</span>
+            </div>
+        </div>
+
+        <!-- Menu Actions Panel -->
+        <div class="menu-panel">
+            <p class="section-title">Select a Transaction</p>
+            <div class="menu">
+                <a href="/balance">
+                    <button class="menu-btn">💰 Balance Enquiry</button>
+                </a>
+                <a href="/deposit">
+                    <button class="menu-btn">➕ Deposit Money</button>
+                </a>
+                <a href="/withdraw">
+                    <button class="menu-btn">➖ Withdraw Money</button>
+                </a>
+                <a href="/transfer">
+                    <button class="menu-btn">🔄 Fund Transfer</button>
+                </a>
+                <a href="/pin_change">
+                    <button class="menu-btn">🔐 Change PIN</button>
+                </a>
+                <a href="/statement">
+                    <button class="menu-btn">📄 Mini Statement</button>
+                </a>
+                <a href="/admin">
+                    <button class="menu-btn" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s ease;">⚙️ Admin Controls</button>
+                </a>
+            </div>
+            
+            <a href="/logout" class="logout-link">
+                <button class="logout">🚪 Logout</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

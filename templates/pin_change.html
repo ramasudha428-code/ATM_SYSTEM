@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change PIN</title>
+    <!-- Outfit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container animate-fade-in">
+    <h1>🏦 SKPB BANK ATM</h1>
+    <h2>Change ATM PIN</h2>
+    <hr>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="/pin_change" method="POST">
+        <label>Current PIN</label>
+        <input
+            type="password"
+            name="current_pin"
+            maxlength="4"
+            placeholder="Enter Current PIN"
+            required
+        >
+
+        <label>New PIN</label>
+        <input
+            type="password"
+            name="new_pin"
+            maxlength="4"
+            placeholder="Enter New 4-Digit PIN"
+            required
+        >
+
+        <label>Confirm New PIN</label>
+        <input
+            type="password"
+            name="confirm_pin"
+            maxlength="4"
+            placeholder="Confirm New PIN"
+            required
+        >
+        <br><br>
+        <button type="submit">Change PIN</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">
+        <button class="btn-secondary">Back to Dashboard</button>
+    </a>
+</div>
+
+</body>
+</html>
